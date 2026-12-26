@@ -1,3 +1,4 @@
+
 :root {
   color-scheme: dark;
   --bg: #07090e;
@@ -45,7 +46,11 @@ body::before {
   inset: 0;
   content: "";
   pointer-events: none;
-  background: radial-gradient(ellipse 68% 42% at 50% -14%, var(--blue-rgb-10), transparent 72%);
+  background: radial-gradient(
+    ellipse 68% 42% at 50% -14%,
+    var(--blue-rgb-10),
+    transparent 72%
+  );
 }
 
 a {
@@ -90,11 +95,14 @@ a:focus-visible {
   transform: translateY(0);
 }
 
+/* Header */
+
 .site-header {
   display: flex;
   min-height: 78px;
   align-items: center;
   justify-content: space-between;
+  gap: 20px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -108,12 +116,14 @@ a:focus-visible {
 
 .brand {
   gap: 11px;
+  flex-shrink: 0;
 }
 
 .brand-mark {
   display: grid;
   width: 34px;
   height: 34px;
+  flex-shrink: 0;
   place-items: center;
   border: 1px solid rgba(130, 173, 246, 0.28);
   border-radius: 9px;
@@ -167,11 +177,6 @@ a:focus-visible {
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 1.5;
-}
-
-.nav-link svg,
-.hero-link svg,
-.project-link svg {
   transition: transform 180ms ease;
 }
 
@@ -179,6 +184,8 @@ a:focus-visible {
 .project-link:hover svg {
   transform: translate(2px, -2px);
 }
+
+/* Hero */
 
 .hero {
   padding: 94px 0 84px;
@@ -245,6 +252,8 @@ a:focus-visible {
   transform: translateX(3px);
 }
 
+/* Projects section */
+
 .work-section {
   padding: 62px 0 76px;
 }
@@ -277,6 +286,7 @@ a:focus-visible {
   align-items: baseline;
   gap: 8px;
   margin: 0 0 4px;
+  flex-shrink: 0;
 }
 
 .project-count strong {
@@ -292,10 +302,13 @@ a:focus-visible {
   letter-spacing: 0.14em;
 }
 
+/* Project grid */
+
 .project-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+  align-items: stretch;
 }
 
 .project-card {
@@ -306,14 +319,26 @@ a:focus-visible {
   padding: 25px 25px 21px;
   border: 1px solid var(--border);
   border-radius: 11px;
-  background: linear-gradient(145deg, rgba(13, 18, 28, 0.96), rgba(9, 12, 19, 0.98));
-  transition: transform 220ms ease, border-color 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
+  background: linear-gradient(
+    145deg,
+    rgba(13, 18, 28, 0.96),
+    rgba(9, 12, 19, 0.98)
+  );
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    background 220ms ease,
+    box-shadow 220ms ease;
 }
 
 .project-card:hover {
   transform: translateY(-3px);
   border-color: var(--border-hover);
-  background: linear-gradient(145deg, rgba(16, 23, 36, 0.98), rgba(10, 14, 22, 0.99));
+  background: linear-gradient(
+    145deg,
+    rgba(16, 23, 36, 0.98),
+    rgba(10, 14, 22, 0.99)
+  );
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.2);
 }
 
@@ -347,6 +372,7 @@ a:focus-visible {
 
 .project-main {
   flex: 1;
+  min-width: 0;
   padding-top: 31px;
 }
 
@@ -387,8 +413,11 @@ a:focus-visible {
   line-height: 1.8;
 }
 
+/* Project footer and multiple links */
+
 .project-bottom {
   display: flex;
+  min-width: 0;
   min-height: 42px;
   align-items: flex-end;
   justify-content: space-between;
@@ -400,6 +429,7 @@ a:focus-visible {
 
 .project-meta {
   display: flex;
+  min-width: 0;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 7px;
@@ -427,6 +457,16 @@ a:focus-visible {
   background: var(--muted);
 }
 
+.project-actions {
+  display: flex;
+  min-width: 0;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px 14px;
+}
+
 .project-link {
   display: inline-flex;
   flex: 0 0 auto;
@@ -442,6 +482,16 @@ a:focus-visible {
 .project-link:hover {
   color: #bed5fb;
 }
+
+.project-link-secondary {
+  color: var(--text-soft);
+}
+
+.project-link-secondary:hover {
+  color: var(--text);
+}
+
+/* Footer */
 
 .site-footer {
   display: flex;
@@ -464,9 +514,23 @@ a:focus-visible {
   font-size: 10px;
 }
 
+/* Tablet */
+
+@media (max-width: 900px) {
+  .project-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .project-actions {
+    justify-content: flex-start;
+  }
+}
+
 @media (max-width: 760px) {
   .site-shell {
-    width: min(100% - 40px, var(--content-width));
+    width: min(calc(100% - 40px), var(--content-width));
   }
 
   .hero {
@@ -480,7 +544,17 @@ a:focus-visible {
   .project-card {
     min-height: 260px;
   }
+
+  .project-bottom {
+    align-items: flex-start;
+  }
+
+  .project-actions {
+    justify-content: flex-start;
+  }
 }
+
+/* Mobile */
 
 @media (max-width: 480px) {
   .site-shell {
@@ -489,10 +563,24 @@ a:focus-visible {
 
   .site-header {
     min-height: 68px;
+    gap: 10px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-name {
+    gap: 5px;
+    font-size: 10px;
   }
 
   .site-nav {
-    gap: 18px;
+    gap: 14px;
+  }
+
+  .nav-link {
+    font-size: 11px;
   }
 
   .hero {
@@ -535,13 +623,51 @@ a:focus-visible {
   .project-bottom {
     align-items: flex-start;
     flex-direction: column;
-    gap: 12px;
+    gap: 13px;
+  }
+
+  .project-actions {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 12px 16px;
+  }
+
+  .project-link {
+    font-size: 11px;
   }
 
   .site-footer {
     min-height: 72px;
+    flex-wrap: wrap;
+    padding-block: 18px;
   }
 }
+
+/* Very small screens */
+
+@media (max-width: 360px) {
+  .site-nav {
+    gap: 10px;
+  }
+
+  .brand-divider {
+    display: none;
+  }
+
+  .project-card {
+    padding-inline: 16px;
+  }
+
+  .project-actions {
+    gap: 12px;
+  }
+
+  .project-link {
+    font-size: 10px;
+  }
+}
+
+/* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -554,36 +680,5 @@ a:focus-visible {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-  }
-}
-
-
-/* Multiple actions for featured projects */
-.project-actions {
-  display: flex;
-  flex: 0 0 auto;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 14px;
-}
-
-.project-link-secondary {
-  color: var(--text-soft);
-}
-
-.project-link-secondary:hover {
-  color: var(--text);
-}
-
-@media (max-width: 760px) {
-  .project-actions {
-    justify-content: flex-start;
-  }
-}
-
-@media (max-width: 480px) {
-  .project-actions {
-    gap: 16px;
   }
 }
